@@ -3,389 +3,283 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>jDomusCAD — Simple CAD software for newbies</title>
-    <meta name="description" content="jDomusCAD is a free, open-source, simple 2D/3D home design and CAD software built for beginners.">
+    <title>jDomusCAD — Easy 2D &amp; 3D Home Design</title>
+    <meta name="description" content="Free open-source CAD tool to draw floor plans and inspect rooms in 3D.">
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #0f172a;
-            --text: #334155;
-            --text-light: #64748b;
-            --bg: #ffffff;
-            --bg-alt: #f8fafc;
-            --border: #e2e8f0;
-            --accent: #10b981;
+            --blue: #2563eb;
+            --blue-hover: #1d4ed8;
+            --dark: #0f172a;
+            --body: #334155;
+            --muted: #64748b;
+            --white: #ffffff;
+            --light: #f8fafc;
+            --line: #e2e8f0;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: var(--text);
-            background-color: var(--bg);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--body);
+            background: var(--white);
             line-height: 1.6;
-            scroll-behavior: smooth;
         }
-
-        /* Navigation */
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
         header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--line);
+            background: var(--white);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 10;
         }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 70px;
+            height: 68px;
         }
-
-        .logo {
-            font-size: 1.4rem;
+        .brand {
+            font-size: 1.35rem;
             font-weight: 800;
-            color: var(--secondary);
+            color: var(--dark);
             text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
-
-        .logo span {
-            color: var(--primary);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 24px;
-            align-items: center;
-        }
-
-        .nav-links a {
+        .brand span { color: var(--blue); }
+        .menu { display: flex; gap: 22px; }
+        .menu a {
             text-decoration: none;
-            color: var(--text);
+            color: var(--body);
             font-weight: 500;
             font-size: 0.95rem;
-            transition: color 0.2s;
         }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        /* Hero Section */
+        .menu a:hover { color: var(--blue); }
         .hero {
-            padding: 80px 0 60px;
+            padding: 72px 0 56px;
             text-align: center;
-            background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
+            background: var(--light);
+            border-bottom: 1px solid var(--line);
         }
-
-        .badge {
+        .pill {
             display: inline-block;
             background: #dbeafe;
-            color: var(--primary-dark);
+            color: var(--blue-hover);
             font-size: 0.85rem;
             font-weight: 600;
-            padding: 5px 14px;
-            border-radius: 999px;
-            margin-bottom: 20px;
+            padding: 4px 14px;
+            border-radius: 99px;
+            margin-bottom: 18px;
         }
-
         .hero h1 {
-            font-size: 3rem;
-            color: var(--secondary);
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 16px;
             line-height: 1.2;
-            margin-bottom: 20px;
-            letter-spacing: -0.02em;
         }
-
         .hero p {
-            font-size: 1.2rem;
-            color: var(--text-light);
-            max-width: 650px;
-            margin: 0 auto 35px;
+            font-size: 1.15rem;
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto 30px;
         }
-
-        .cta-group {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
+        .actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
         .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 14px 28px;
+            padding: 13px 26px;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 1rem;
             text-decoration: none;
-            transition: all 0.2s;
-            cursor: pointer;
+            display: inline-block;
         }
-
-        .btn-primary {
-            background-color: var(--primary);
-            color: #ffffff;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-1px);
-        }
-
-        .btn-outline {
-            background-color: #ffffff;
-            color: var(--secondary);
-            border: 1px solid var(--border);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--text-light);
-            background-color: var(--bg-alt);
-        }
-
-        /* Preview Box / Screenshot Placeholder */
-        .preview-wrapper {
-            margin-top: 50px;
+        .btn-blue { background: var(--blue); color: var(--white); }
+        .btn-blue:hover { background: var(--blue-hover); }
+        .btn-white { background: var(--white); color: var(--dark); border: 1px solid var(--line); }
+        .btn-white:hover { background: var(--light); }
+        .shot-box {
+            margin-top: 44px;
+            background: var(--white);
+            border: 1px solid var(--line);
             border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--bg-alt);
             padding: 12px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
         }
-
-        .preview-screen {
+        .shot-placeholder {
             background: #1e293b;
-            color: #94a3b8;
+            color: #cbd5e1;
             border-radius: 8px;
-            padding: 80px 20px;
-            text-align: center;
-            border: 2px dashed #334155;
+            padding: 70px 20px;
+            border: 2px dashed #475569;
         }
-
-        .preview-screen img {
-            max-width: 100%;
-            border-radius: 6px;
-            display: block;
-            margin: 0 auto;
-        }
-
-        /* Sections */
-        section {
-            padding: 70px 0;
-        }
-
-        section.alt {
-            background-color: var(--bg-alt);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-title h2 {
-            font-size: 2rem;
-            color: var(--secondary);
-            margin-bottom: 10px;
-        }
-
-        .section-title p {
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Grid Cards */
-        .grid-3 {
+        .shot-placeholder img { max-width: 100%; border-radius: 6px; display: block; margin: 0 auto; }
+        .block { padding: 68px 0; }
+        .block-gray { background: var(--light); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .head { text-align: center; margin-bottom: 44px; }
+        .head h2 { font-size: 2rem; color: var(--dark); margin-bottom: 8px; }
+        .head p { color: var(--muted); }
+        .cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 28px;
+            gap: 24px;
         }
-
         .card {
-            background: var(--bg);
-            border: 1px solid var(--border);
+            background: var(--white);
+            border: 1px solid var(--line);
             border-radius: 10px;
-            padding: 28px;
-            transition: transform 0.2s;
+            padding: 26px;
         }
-
-        .card:hover {
-            transform: translateY(-3px);
-        }
-
-        .step-num {
-            width: 36px;
-            height: 36px;
+        .card h3 { color: var(--dark); margin-bottom: 10px; font-size: 1.15rem; }
+        .card p { color: var(--muted); font-size: 0.95rem; }
+        .num {
+            width: 34px;
+            height: 34px;
             background: #dbeafe;
-            color: var(--primary);
+            color: var(--blue);
             font-weight: 700;
             border-radius: 8px;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
-
-        .card h3 {
-            color: var(--secondary);
-            margin-bottom: 10px;
-            font-size: 1.2rem;
-        }
-
-        .card p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-        }
-
-        /* Forum Section */
-        .forum-box {
-            background: var(--bg);
-            border: 1px solid var(--border);
+        .forum-panel {
+            background: var(--white);
+            border: 1px solid var(--line);
             border-radius: 12px;
-            padding: 35px;
-            max-width: 850px;
-            margin: 0 auto;
+            padding: 36px 24px;
             text-align: center;
+            max-width: 820px;
+            margin: 0 auto;
         }
-
-        .forum-categories {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 25px 0 30px;
-        }
-
-        .forum-tag {
-            background: var(--bg-alt);
-            border: 1px solid var(--border);
-            padding: 8px 16px;
+        .tags { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 22px 0 28px; }
+        .tag {
+            background: var(--light);
+            border: 1px solid var(--line);
+            padding: 7px 15px;
             border-radius: 6px;
-            font-size: 0.9rem;
-            color: var(--secondary);
             text-decoration: none;
+            color: var(--dark);
+            font-size: 0.9rem;
             font-weight: 500;
         }
-
-        .forum-tag:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        /* Footer */
+        .tag:hover { border-color: var(--blue); color: var(--blue); }
         footer {
-            padding: 40px 0;
+            padding: 36px 0;
             text-align: center;
-            color: var(--text-light);
+            color: var(--muted);
             font-size: 0.9rem;
-            border-top: 1px solid var(--border);
         }
-
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
+        footer a { color: var(--blue); text-decoration: none; }
         @media (max-width: 640px) {
-            .hero h1 { font-size: 2.2rem; }
-            .nav-links { gap: 14px; font-size: 0.85rem; }
+            .hero h1 { font-size: 2.1rem; }
+            .menu { gap: 12px; font-size: 0.85rem; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">📐 j<span>Domus</span>CAD</a>
-                <div class="nav-links">
-                    <a href="#features">Features</a>
-                    <a href="#quickstart">Quick Start</a>
-                    <a href="#forum">Community Forum</a>
-                    <a href="https://github.com" target="_blank">GitHub</a>
-                </div>
-            </nav>
-        </div>
-    </header>
-
-    <section class="hero">
-        <div class="container">
-            <span class="badge">Open Source • GPL-2.0 License</span>
-            <h1>Simple CAD software for newbies</h1>
-            <p>Design floor plans, arrange furniture, and visualize your architectural ideas in 2D and 3D without the steep learning curve of complex engineering tools.</p>
-            
-            <div class="cta-group">
-                <a href="https://github.com" class="btn btn-primary" target="_blank">
-                    ⬇ Download Latest Release
-                </a>
-                <a href="https://github.com" class="btn btn-outline" target="_blank">
-                    View Source Code
-                </a>
+<header>
+    <div class="wrap">
+        <nav>
+            <a href="#" class="brand">📐 j<span>Domus</span>CAD</a>
+            <div class="menu">
+                <a href="#features">Features</a>
+                <a href="#start">Quick Start</a>
+                <a href="#forum">Forum</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
             </div>
+        </nav>
+    </div>
+</header>
 
-            <div class="preview-wrapper">
-                <div class="preview-screen">
-                    <!-- Când ai o captură de ecran (ex: screenshot.png), înlocuiește textul de mai jos cu: -->
-                    <!-- <img src="screenshot.png" alt="jDomusCAD Interface Preview"> -->
-                    <p style="font-size: 1.1rem; color: #e2e8f0; margin-bottom: 8px;">🖼️ Application Interface Preview</p>
-                    <p style="font-size: 0.9rem;">Upload a screenshot named <strong>screenshot.png</strong> to your website repository to display it here.</p>
-                </div>
+<section class="hero">
+    <div class="wrap">
+        <span class="pill">Free &amp; Open Source • GPL-2.0</span>
+        <h1>Simple CAD software for newbies</h1>
+        <p>Create floor plans, place furniture, and view your home layout in 2D and 3D with an intuitive tool made for beginners.</p>
+        <div class="actions">
+            <a href="https://github.com" class="btn btn-blue" target="_blank">⬇ Download Latest Release</a>
+            <a href="https://github.com" class="btn btn-white" target="_blank">View Source Code</a>
+        </div>
+        <div class="shot-box">
+            <div class="shot-placeholder">
+                <p style="font-size: 1.1rem; color: #f8fafc; margin-bottom: 6px;">🖼️ Application Preview</p>
+                <p style="font-size: 0.9rem;">Add <strong>screenshot.png</strong> to the website repo and replace this block with an &lt;img&gt; tag.</p>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-<section id="features">
-Why choose jDomusCAD?
-Built from the ground up to make home design and basic CAD accessible to everyone.
-Beginner-Friendly Interface
-Draw walls, doors, and windows intuitively with straightforward tools designed for first-time CAD users.
-Instant 2D & 3D View
-Draft your floor plan in 2D and inspect every room in real time using the built-in 3D engine.
-Cross-Platform & Free
-Powered by Java and open-source technologies. Run it on Windows, Linux, or macOS with zero subscription fees.
-Get started in 3 simple steps
-No complicated installers—just download and run.
-1
-Install Java
-Make sure you have Java Runtime Environment (JRE 8 or newer) installed on your computer.
-2
-Download jDomusCAD
-Grab the latest release package from the GitHub Releases page.
-3
-Launch & Design
-Double-click the downloaded file (or run java -jar jDomusCAD.jar) and start drawing your first plan.
-Community Forum & Support
-Need help getting started, want to suggest a feature, or share your designs?
-Join the jDomusCAD Discussions
-Our community forum is hosted directly on GitHub Discussions. Ask questions, report bugs, and connect with other users.
-💬 Q&A / Help
-💡 Feature Ideas
-🏠 Show & Tell
-🐞 Bug Reports
-Open Community Forum →
+<section id="features" class="block">
+    <div class="wrap">
+        <div class="head">
+            <h2>Why jDomusCAD?</h2>
+            <p>Designed to make basic architectural drafting clear and approachable.</p>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <h3>Easy Drafting Tools</h3>
+                <p>Draw walls, insert doors and windows, and arrange rooms using clean controls built for newcomers.</p>
+            </div>
+            <div class="card">
+                <h3>Live 2D &amp; 3D Views</h3>
+                <p>Edit your layout in 2D while inspecting every angle in real time inside the built-in 3D viewport.</p>
+            </div>
+            <div class="card">
+                <h3>Runs Everywhere</h3>
+                <p>Built on Java for Windows, macOS, and Linux with zero licensing fees or subscriptions.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-© 2026 jDomusCAD — Open Source Software licensed under GPL-2.0.
-•
+<section id="start" class="block block-gray">
+    <div class="wrap">
+        <div class="head">
+            <h2>Get Started in 3 Steps</h2>
+            <p>Download the package and launch directly without complex setup wizards.</p>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <div class="num">1</div>
+                <h3>Install Java</h3>
+                <p>Ensure Java Runtime Environment (JRE 8 or higher) is available on your system.</p>
+            </div>
+            <div class="card">
+                <div class="num">2</div>
+                <h3>Download Package</h3>
+                <p>Get the latest release archive from the <a href="https://github.com" target="_blank">GitHub Releases</a> section.</p>
+            </div>
+            <div class="card">
+                <div class="num">3</div>
+                <h3>Run Application</h3>
+                <p>Double-click the JAR file or run <code>java -jar jDomusCAD.jar</code> from your terminal.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="forum" class="block">
+    <div class="wrap">
+        <div class="head">
+            <h2>Community Forum</h2>
+            <p>Ask questions, propose improvements, or share your home designs.</p>
+        </div>
+        <div class="forum-panel">
+            <h3>jDomusCAD Discussions</h3>
+            <p style="color: var(--muted); margin-top: 8px;">Our public forum runs on GitHub Discussions so anyone can participate using a GitHub account.</p>
+            <div class="tags">
+                <a href="https://github.com" class="tag" target="_blank">💬 Q&amp;A</a>
+                <a href="https://github.com" class="tag" target="_blank">💡 Ideas</a>
+                <a href="https://github.com" class="tag" target="_blank">🏠 Showcase</a>
+                <a href="https://github.com" class="tag" target="_blank">🐞 Bug Reports</a>
+            </div>
+            <a href="https://github.com" class="btn btn-blue" target="_blank">Open Forum →</a>
+        </div>
+    </div>
+</section>
+
+<footer class="block-gray">
+    <div class="wrap">
+        <p>© 2026 <strong>jDomusCAD</strong> • Licensed under <a href="https://github.com" target="_blank">GPL-2.0</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
 
